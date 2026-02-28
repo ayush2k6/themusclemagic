@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Muscle Magic | Gym & Fitness Center</title>
+    <style>
+        /* CSS Styles - Original Black & Orange Theme */
+        :root {
+            --primary-color: #f39c12; /* Energizing Orange */
+            --dark-bg: #111;
+            --light-text: #fff;
+            --gray-text: #ccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        header {
+            background: #000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px; 
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        #home h1 span {
+            color: var(--primary-color);
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gray-text);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            color: #000;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: background 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        #about {
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 3px solid var(--primary-color);
+            object-fit: cover;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* General Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Training Plans Section */
+        #plans {
+            background-color: var(--dark-bg);
+        }
+
+        .plan-card {
+            background: #222;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        .plan-card p {
+            color: var(--gray-text);
+        }
+
+        /* Gallery Section */
+        #gallery {
+            background-color: #1a1a1a;
+            text-align: center;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Location Section */
+        #location {
+            background-color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .location-info p {
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background-color: #1a1a1a;
+        }
+
+        .pricing-card {
+            background: #222;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #333;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .pricing-card p {
+            color: var(--gray-text);
+        }
+
+        /* Payment Section */
+        #payment {
+            background-color: var(--dark-bg);
+            text-align: center;
+        }
+
+        .payment-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #222;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .payment-container p {
+            margin-bottom: 20px;
+            color: var(--gray-text);
+        }
+
+        .qr-code {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            background-color: #fff; 
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            color: var(--gray-text);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-icon {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            nav {
+                width: 100%;
+            }
+            nav ul {
+                display: none; 
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background-color: #000;
+                padding-bottom: 15px;
+            }
+            nav ul.show {
+                display: flex; 
+            }
+            header {
+                flex-wrap: wrap;
+            }
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            #location {
+                flex-direction: column;
+            }
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-icon {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://i.pinimg.com/736x/25/7b/55/257b55805e8d23db18544a46f3e564e7.jpg" alt="The Muscle Magic Logo" class="logo-img">
+            <div class="logo-text">The Muscle Magic</div>
+        </div>
+        <div class="hamburger" id="hamburger">☰</div>
+        <nav>
+            <ul id="nav-ul">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#plans">Plans</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#payment">Join Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>Welcome to <span>The Muscle Magic</span></h1>
+        <p>Transform your body, elevate your mind, and experience the magic of true fitness.</p>
+        <a href="#payment" class="btn">Start Your Journey</a>
+    </section>
+
+    <section id="about">
+        <div class="about-image">
+            <img src="https://i.pinimg.com/736x/8b/29/29/8b2929ad98034feb66ce0312570e5b59.jpg" alt="Mr. Nitish Chaudhary - Founder">
+        </div>
+        <div class="about-content">
+            <h2 class="section-title" style="text-align: left;">About The Founder</h2>
+            <h3>Meet Mr. Nitish Chaudhary</h3>
+            <p>Founded by fitness enthusiast and visionary Mr. Nitish Chaudhary, <strong>The Muscle Magic</strong> was built on the belief that fitness is not just a hobby, but a disciplined way of life. For the past three years, Mr. Chaudhary has successfully led this fitness center with passion, commitment, and a clear vision — to transform lives through structured training and consistency.</p>
+
+            <p>Known for his impressive physique and hands-on coaching approach, Mr. Chaudhary leads by example. With expertise in strength training, fat loss, muscle building, and overall body transformation, he has proudly helped more than 500 individuals achieve their fitness goals and build lasting confidence.</p>
+
+            <p>Our mission is to create a motivating, result-oriented environment where individuals of all fitness levels can push their limits and unlock their true potential. Whether you are just beginning your fitness journey or striving to reach the next level, <strong>The Muscle Magic</strong> is committed to guiding, supporting, and empowering you every step of the way.</p>
+        </div>
+    </section>
+
+    <section id="plans">
+        <h2 class="section-title">Our Training Plans</h2>
+        <div class="grid-container">
+            <div class="plan-card">
+                <h3>Powerlifting</h3>
+                <p>Focus on the big three: squat, bench press, and deadlift. Build raw strength and explosive power with our specialized heavy-duty equipment.</p>
+            </div>
+            <div class="plan-card">
+                <h3>Weightlifting</h3>
+                <p>Master Olympic lifts to improve explosive power, speed, and overall athletic performance. Perfect for athletes looking to level up.</p>
+            </div>
+            <div class="plan-card">
+                <h3>Bodybuilding</h3>
+                <p>Sculpt your ideal physique with targeted hypertrophy training. We offer a massive range of isolation machines and free weights.</p>
+            </div>
+            <div class="plan-card">
+                <h3>HIIT & Cardio</h3>
+                <p>Burn fat and boost endurance with High-Intensity Interval Training and our state-of-the-art cardio deck.</p>
+            </div>
+            <div class="plan-card">
+                <h3>Functional Training</h3>
+                <p>Enhance your daily movement patterns with kettlebells, battle ropes, and plyometric boxes in our dedicated functional zone.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Our Gym & Equipment</h2>
+        <div class="grid-container">
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/90/13/a0/9013a0f141c0cccd22e4fe4fb303f7e6.jpg" alt="Gym Area"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/4a/ca/ef/4acaef3b14e8446bb55f6a53c7874fa0.jpg" alt="Treadmills"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/80/bd/d3/80bdd34ea6daa5fc8f9781c019561d54.jpg" alt="Weights"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/49/b1/92/49b1929c36792b539a103969f680ce68.jpg" alt="Machines"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/8b/9e/06/8b9e0622adc5a377df8ab32e1428a483.jpg" alt="Dumbbells"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/81/11/cb/8111cbd4c0dc82b1b52454d6ff8fbd44.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/90/b1/67/90b167f60c714744e528f464fb5d64fe.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/26/9e/84/269e84d62123c23af7fb663377eb8614.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/ac/5b/df/ac5bdf616d85b9482e4653d8322b20ca.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/87/bb/b1/87bbb191d29731b62b6fe75ffde6e3d9.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/c5/bd/05/c5bd0547e132072651607993a10d20de.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/d1/fb/82/d1fb827f41835d34cd6d24207b17cc54.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/20/f2/fd/20f2fd94dcafb8fed488f0f48cb451d9.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/e8/6c/97/e86c971bd6f7db96dfddb91c5bf78047.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/6c/dd/82/6cdd82272e1f1a98d27b159d7bd839f1.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/03/41/b6/0341b6e4b155627460084e2ac8f9a60e.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/2b/4c/5d/2b4c5d730bf9d8d772c212fe511fe7c0.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/49/d0/f1/49d0f1d8aa02045a59267389e53a49e6.jpg" alt="Cardio Section"></div>
+            <div class="gallery-item"><img src="https://i.pinimg.com/736x/8b/89/c7/8b89c72e4ed9f70c7f72d32d955ba502.jpg" alt="Cardio Section"></div>
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="location-info">
+            <h2 class="section-title" style="text-align: left;">Find Us</h2>
+            <h3>The Muscle Magic</h3>
+            <p><strong>📍 Address:</strong> 86, Road, United Nagar Rd, Sarai Maswanpur, Rawatpur Gaon, Kanpur, Uttar Pradesh 208017 </p>
+            <p><strong>📞 Phone:</strong> +91 7985873089 | +91 89578 24477</p>
+            <br>
+            <h3>Opening Hours</h3>
+            <p>Monday - Saturday: 5:00 AM - 12:00 PM | 5:00 PM - 11:00 PM</p>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.227004941865!2d80.25420227520878!3d26.480634876907345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c3701271dedf3%3A0xd35a3c6bffaa9fc6!2sThe%20muscle%20magic%20Gym!5e0!3m2!1sen!2sin!4v1772253648659!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="section-title">Membership Pricing</h2>
+        <div class="grid-container">
+            <div class="pricing-card">
+                <h3>Monthly</h3>
+                <div class="price">₹1,000</div>
+                <p>Standard monthly membership with full gym access.</p>
+            </div>
+            <div class="pricing-card">
+                <h3>3 Months</h3>
+                <div class="price">₹2,500</div>
+                <p>Commit for a quarter and save on your membership.</p>
+            </div>
+            <div class="pricing-card">
+                <h3>6 Months</h3>
+                <div class="price">₹4,500</div>
+                <p>Our best value package for long-term consistency.</p>
+            </div>
+            <div class="pricing-card">
+                <h3>1 Month PT</h3>
+                <div class="price">₹5,000</div>
+                <p>Dedicated 1-on-1 Personal Training for maximum results.</p>
+            </div>
+            <div class="pricing-card">
+                <h3>3 Months PT</h3>
+                <div class="price">₹12,000</div>
+                <p>Transform your body with 90 days of expert guidance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment">
+        <h2 class="section-title">Join The Muscle Magic</h2>
+        <div class="payment-container">
+            <h3>Secure Your Membership</h3>
+            <br>
+            <p>Scan the QR code below using any UPI app to pay for your membership. Once paid, please show the screenshot at the front desk to activate your profile.</p>
+            
+            <img src="https://i.pinimg.com/736x/5d/ae/72/5dae72d70a2a36758c055bfc4d71a0a9.jpg" alt="Payment QR Code" class="qr-code" onerror="this.src='https://via.placeholder.com/250?text=Insert+QR+Code+Here'">
+            
+            <p style="margin-top: 15px; font-weight: bold; color: var(--light-text);">UPI ID: nitishchaudhary052000@oksbi</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>The Muscle Magic</h2>
+        <p>© 2026 The Muscle Magic. All Rights Reserved.</p>
+    </footer>
+
+    <a href="https://wa.me/917985873089" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.1-115-65-157zM223.9 411.4c-32.6 0-64.6-8.8-92.6-25.3l-6.6-3.9-68.8 18 18.3-67.1-4.3-6.8c-18.1-28.8-27.7-62.2-27.7-96.6 0-99.8 81.2-181 181.1-181 53 0 102.8 20.7 140.3 58.1 37.4 37.4 58.1 87.3 58.1 140.3 0 99.8-81.2 181-181 181zm99.6-135.6c-5.5-2.7-32.3-15.9-37.3-17.7-5-1.8-8.6-2.7-12.3 2.7-3.6 5.5-14.1 17.7-17.3 21.4-3.2 3.6-6.4 4.1-11.8 1.4-5.5-2.7-23.1-8.5-44-27.2-16.3-14.5-27.3-32.4-30.5-37.9-3.2-5.5-.3-8.5 2.4-11.2 2.5-2.5 5.5-6.4 8.2-9.5 2.7-3.2 3.6-5.5 5.5-9.1 1.8-3.6.9-6.8-.5-9.5-1.4-2.7-12.3-29.6-16.8-40.5-4.4-10.7-8.9-9.3-12.3-9.5-3.2-.2-6.8-.2-10.5-.2-3.6 0-9.5 1.4-14.5 6.8-5 5.5-19.1 18.6-19.1 45.5s19.5 52.8 22.3 56.4c2.7 3.6 38.4 58.6 93.1 82.2 13 5.6 23.1 8.9 31 11.4 13.1 4.1 25 3.5 34.4 2.1 10.6-1.5 32.3-13.2 36.8-26 4.5-12.7 4.5-23.6 3.2-26-1.3-2.3-5-3.6-10.5-6.4z"/>
+        </svg>
+    </a>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navUl = document.getElementById('nav-ul');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('show');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navUl.classList.remove('show');
+            });
+        });
+    </script>
+
+</body>
+</html>
